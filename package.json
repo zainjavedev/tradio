@@ -7,8 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "automation": "node automation/server.mjs",
-    "start": "concurrently \"npm run automation\" \"npm run dev\""
+    "backend": "node backend/server.mjs",
+    "start": "concurrently \"npm run backend\" \"npm run dev\""
   },
   "dependencies": {
     "@google/genai": "^1.28.0",

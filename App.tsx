@@ -44,13 +44,13 @@ const App: React.FC = () => {
     setFlowLogs([timestampMessage(`Starting analysis for ${coinPair} with auto-selected R:R 1:${riskReward}`)]);
 
     try {
-      logStep('Requesting trading chart analysis from Gemini...');
+      logStep('Requesting trading chart analysis from backend...');
       const chartAnalysisPromise = analyzeTradingChart(coinPair, riskReward).then(result => {
         logStep('Trading chart analysis received.');
         return result;
       });
 
-      logStep('Requesting market news from Gemini...');
+      logStep('Requesting market news from backend...');
       const marketNewsPromise = getMarketNews(coinPair).then(result => {
         logStep('Market news received.');
         return result;
