@@ -1,0 +1,5 @@
+{
+  "name": "Gemini Trade-Sight AI",
+  "description": "An advanced trading analysis application powered by Gemini. It provides multi-timeframe chart analysis, up-to-date market news via Google Search grounding, and visual chart analysis from user-uploaded images, all within a sleek, modern interface.",
+  "requestFramePermissions": []
+}
