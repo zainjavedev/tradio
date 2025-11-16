@@ -1,8 +1,11 @@
 # Tradio
 
 Tradio combines a Vite/React front end with a lightweight Node/Express backend that drives Playwright and Google Gemini to produce technical analysis reports. Supply a trading pair and the app captures fresh TradingView screenshots across multiple timeframes, sends them to the backend for Gemini processing, and returns structured entries, risk-to-reward suggestions, market news, and activity logs.
+Tradio combines a Vite/React front end with a lightweight Node/Express backend that drives Playwright and Google Gemini to produce technical analysis reports. Supply a trading pair and the app captures fresh TradingView screenshots across multiple timeframes, sends them to the backend for Gemini processing, and returns structured entries, risk-to-reward suggestions, market news, and activity logs.
 
 ## Features
+- Multi-timeframe TradingView screenshot capture (1m, 15m, 1h, 4h, 1d) powered by a local Playwright backend service
+- Backend-hosted Gemini analysis that returns trade breakdowns, pricing cues, and decision notes to the UI
 - Multi-timeframe TradingView screenshot capture (1m, 15m, 1h, 4h, 1d) powered by a local Playwright backend service
 - Backend-hosted Gemini analysis that returns trade breakdowns, pricing cues, and decision notes to the UI
 - Automated market sentiment summaries backed by grounded source links
@@ -14,12 +17,15 @@ Tradio combines a Vite/React front end with a lightweight Node/Express backend t
 - `App.tsx` and `components/*`: React UI built with Tailwind-esque utility classes for layout, forms, history, and result rendering.
 - `services/geminiService.ts`: Thin frontend client that talks to the backend for chart analysis, market news, and optional image analysis.
 - `backend/server.mjs`: Express + Playwright + Gemini gateway that captures TradingView charts, runs Gemini models, and serves REST endpoints consumed by the UI.
+- `services/geminiService.ts`: Thin frontend client that talks to the backend for chart analysis, market news, and optional image analysis.
+- `backend/server.mjs`: Express + Playwright + Gemini gateway that captures TradingView charts, runs Gemini models, and serves REST endpoints consumed by the UI.
 - `types.ts`: Shared TypeScript models describing analysis payloads for consistent rendering.
 
 ## Prerequisites
 - Node.js 20+
 - A Google Gemini API key with access to `gemini-2.5-pro` and `gemini-2.5-flash`
 - Chromium dependencies for Playwright (install via `npx playwright install chromium`)
+- TradingView accessibility from the machine running the backend service (public site access)
 - TradingView accessibility from the machine running the backend service (public site access)
 
 ## Quick Start
@@ -38,6 +44,7 @@ Tradio combines a Vite/React front end with a lightweight Node/Express backend t
    ```bash
    npx playwright install chromium
    ```
+4. Start both the backend service and Vite dev server (runs on ports 4000+ and 5173 by default):
 4. Start both the backend service and Vite dev server (runs on ports 4000+ and 5173 by default):
    ```bash
    npm run start
@@ -63,10 +70,13 @@ Values prefixed with `VITE_` must exist in `.env` (for dev) or `.env.production`
 | `npm run dev` | Starts the Vite dev server only. |
 | `npm run backend` | Launches the backend Playwright/Gemini service. |
 | `npm run start` | Runs backend + dev concurrently (handy during development). |
+| `npm run backend` | Launches the backend Playwright/Gemini service. |
+| `npm run start` | Runs backend + dev concurrently (handy during development). |
 | `npm run build` | Produces a production build under `dist/`. |
 | `npm run preview` | Serves the built assets for a final manual check. |
 
 ## Troubleshooting
+- **Backend cannot connect to TradingView**: Ensure TradingView is reachable and check any corporate/VPN firewalls. Adjust `TRADINGVIEW_SYMBOL_PREFIX` if your broker requires a different prefix.
 - **Backend cannot connect to TradingView**: Ensure TradingView is reachable and check any corporate/VPN firewalls. Adjust `TRADINGVIEW_SYMBOL_PREFIX` if your broker requires a different prefix.
 - **Playwright browser fails to launch**: Run `npx playwright install chromium` again and confirm required system packages (fonts, libatk, etc.) are present.
 - **Gemini errors about missing credentials**: Export `GEMINI_API_KEY` before starting the backend service (e.g., `GEMINI_API_KEY=... npm run backend`).
